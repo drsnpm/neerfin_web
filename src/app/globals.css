@@ -1,26 +1,52 @@
+
 @import "tailwindcss";
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #102a32;
+  --primary: #087e8b;
+  --primary-dark: #06636e;
+  --muted: #64748b;
+  --border: #e5e7eb;
+  --font-size-xs: clamp(12px, calc(11px + 0.2vw), 13px);
+  --font-size-sm: clamp(13px, calc(12px + 0.2vw), 14px);
+  --font-size-base: clamp(14px, calc(13px + 0.25vw), 15px);
+  --font-size-lg: clamp(18px, calc(16px + 0.4vw), 21px);
+  --font-size-xl: clamp(21px, calc(19px + 0.4vw), 25px);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  font-size: clamp(15px, calc(14px + 0.14vw), 16px);
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #c9f0ee;
+  color: #102a32;
 }
