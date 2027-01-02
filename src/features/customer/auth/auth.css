@@ -9,6 +9,14 @@
   background: rgba(15, 23, 42, 0.48);
 }
 
+.customer-overlay.login-overlay {
+  top: var(--auth-viewport-top, 0px);
+  bottom: auto;
+  height: 100vh;
+  height: var(--auth-viewport-height, 100dvh);
+  overflow-y: auto;
+}
+
 .customer-modal {
   position: relative;
   width: 100%;
@@ -198,6 +206,11 @@
 @media (max-width: 480px) {
   .customer-modal.auth-modal {
     padding: 22px 18px;
+  }
+
+  .login-overlay .customer-modal.auth-modal {
+    max-height: calc(100vh - 32px);
+    max-height: calc(var(--auth-viewport-height, 100dvh) - 32px);
   }
 
   .auth-brand {

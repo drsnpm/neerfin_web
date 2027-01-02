@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { sendCustomerOtp } from "./auth.service";
 import { useCustomer } from "../context/CustomerProvider";
@@ -17,6 +17,37 @@ export default function LoginModal() {
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (modal !== "login") return;
+
+    const overlay = overlayRef.current;
+    if (!overlay) return;
+
+    const viewport = window.visualViewport;
+    const updateViewportSize = () => {
+      overlay.style.setProperty(
+        "--auth-viewport-height",
+        `${viewport?.height ?? window.innerHeight}px`
+      );
+      overlay.style.setProperty(
+        "--auth-viewport-top",
+        `${viewport?.offsetTop ?? 0}px`
+      );
+    };
+
+    updateViewportSize();
+    viewport?.addEventListener("resize", updateViewportSize);
+    viewport?.addEventListener("scroll", updateViewportSize);
+    window.addEventListener("resize", updateViewportSize);
+
+    return () => {
+      viewport?.removeEventListener("resize", updateViewportSize);
+      viewport?.removeEventListener("scroll", updateViewportSize);
+      window.removeEventListener("resize", updateViewportSize);
+    };
+  }, [modal]);
 
   if (modal !== "login") return null;
 
@@ -48,7 +79,11 @@ export default function LoginModal() {
   }
 
   return (
-    <div className="customer-overlay" onMouseDown={closeModal}>
+    <div
+      ref={overlayRef}
+      className="customer-overlay login-overlay"
+      onMouseDown={closeModal}
+    >
       <section
         className="customer-modal auth-modal"
         onMouseDown={(e) => e.stopPropagation()}
@@ -86,7 +121,6 @@ export default function LoginModal() {
                 );
                 setError("");
               }}
-              autoFocus
             />
           </div>
 
