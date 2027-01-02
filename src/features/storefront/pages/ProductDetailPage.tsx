@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import ProductImageGallery from "../components/product-detail/ProductImageGallery";
 import ProductPurchasePanel from "../components/product-detail/ProductPurchasePanel";
+import ProductReviewsSection from "@/features/reviews/components/ProductReviewsSection";
 import styles from "../components/product-detail/product-detail.module.css";
 import { storefrontApi } from "../services/storefront-api";
 import type { Product } from "../types/storefront.types";
@@ -77,6 +78,7 @@ export default function ProductDetailPage({ productId }: Props) {
       </Link>
       <ProductImageGallery product={result.product} />
       <ProductPurchasePanel product={result.product} />
+      <ProductReviewsSection productId={result.product.id} />
     </section>
   );
 }

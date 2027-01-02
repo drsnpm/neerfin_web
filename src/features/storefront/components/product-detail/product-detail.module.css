@@ -111,6 +111,33 @@
   font-weight: 700;
 }
 
+.ratingRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #087e78;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ratingRow:hover {
+  text-decoration: underline;
+}
+
+.priceBlock {
+  margin: 14px 0 14px;
+}
+
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
 .description {
   margin-bottom: 26px;
 }
@@ -293,6 +320,37 @@
     flex-basis: 64px;
     width: 64px;
     border-radius: 7px;
+  }
+
+  .title {
+    font-size: clamp(19px, 5vw, 23px);
+  }
+
+  .priceBlock :global(.price-display-lg .price-display-current) {
+    font-size: clamp(18px, 5vw, 21px);
+    font-weight: 600;
+  }
+
+  .priceBlock :global(.price-display-lg .price-display-original) {
+    font-size: 14px;
+  }
+
+  .priceBlock :global(.price-display-lg .price-display-badge) {
+    font-size: 10px;
+  }
+
+  .actionsRow :global(.wishlist-btn-pill),
+  .actionsRow :global(.share-btn-pill) {
+    min-height: 36px;
+    gap: 5px;
+    padding: 0 11px;
+    font-size: 13px;
+  }
+
+  .actionsRow :global(.wishlist-btn-pill svg),
+  .actionsRow :global(.share-btn-pill svg) {
+    width: 15px;
+    height: 15px;
   }
 
   .cuttingOptions {

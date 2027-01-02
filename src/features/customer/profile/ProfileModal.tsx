@@ -140,6 +140,17 @@ export default function ProfileModal() {
             <span className="account-navigation-arrow" aria-hidden="true">→</span>
           </Link>
           <Link
+            href="/account/wishlist"
+            className="account-navigation-link"
+            onClick={closeModal}
+          >
+            <span className="account-navigation-copy">
+              <strong>My wishlist</strong>
+              <small>View your saved seafood items</small>
+            </span>
+            <span className="account-navigation-arrow" aria-hidden="true">→</span>
+          </Link>
+          <Link
             href="/account/addresses"
             className="account-navigation-link"
             onClick={closeModal}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
 
@@ -15,6 +15,25 @@ export default function SellingTypeFilter() {
   const searchParams = useSearchParams();
   const filterRef = useRef<HTMLDetailsElement>(null);
   const sellingType = parseSellingType(searchParams.get("sellingType"));
+
+  useEffect(() => {
+    function closeOnOutsideClick(event: PointerEvent) {
+      const filter = filterRef.current;
+
+      if (
+        filter?.open &&
+        event.target instanceof Node &&
+        !filter.contains(event.target)
+      ) {
+        filter.open = false;
+      }
+    }
+
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+    };
+  }, []);
 
   function selectSellingType(nextSellingType?: SellingType) {
     const params = new URLSearchParams(searchParams.toString());

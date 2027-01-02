@@ -1,5 +1,5 @@
 export interface Customer {
-  id: number;
+  userId: number;
   name: string;
   mobileNumber: string;
   active?: boolean;

@@ -22,7 +22,7 @@ type SummaryState =
 
 export default function CartPage() {
   const router = useRouter();
-  const { cart, loading, refreshCart } = useStorefront();
+  const { cart, loading, refreshCart, clearCart } = useStorefront();
   const {
     customer,
     addresses,
@@ -38,6 +38,7 @@ export default function CartPage() {
   const [addressMenuOpen, setAddressMenuOpen] = useState(false);
   const [paymentMenuOpen, setPaymentMenuOpen] = useState(false);
   const [placingOrder, setPlacingOrder] = useState(false);
+  const [clearingCart, setClearingCart] = useState(false);
   const [orderError, setOrderError] = useState("");
   const [placedOrder, setPlacedOrder] = useState<{
     id: number;
@@ -176,6 +177,23 @@ export default function CartPage() {
 
   function closeCart() {
     router.back();
+  }
+
+  async function removeAllItems() {
+    if (!window.confirm("Remove all items from your cart?")) return;
+
+    setClearingCart(true);
+    try {
+      await clearCart();
+    } catch (requestError) {
+      alert(
+        requestError instanceof Error
+          ? requestError.message
+          : "Unable to clear your cart."
+      );
+    } finally {
+      setClearingCart(false);
+    }
   }
 
   return (
@@ -363,7 +381,17 @@ export default function CartPage() {
           ) : (
             <>
               <section className="cart-items">
-                <h2>Items</h2>
+                <div className="cart-items-heading">
+                  <h2>Items</h2>
+                  <button
+                    type="button"
+                    className="cart-clear-button"
+                    disabled={clearingCart}
+                    onClick={() => void removeAllItems()}
+                  >
+                    {clearingCart ? "Removing..." : "Remove all"}
+                  </button>
+                </div>
                 {cart.items.map((item) => (
                   <CartLineItem
                     key={item.cartItemId}

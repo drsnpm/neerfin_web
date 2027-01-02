@@ -72,7 +72,7 @@
 }
 
 .mobile-input span {
-  font-weight: 600;
+  /* font-weight: 600; */
   color: #334155;
   border-right: 1px solid #dbe3e8;
   padding-right: 12px;
@@ -159,9 +159,84 @@
   font-size: var(--font-size-sm);
 }
 
+.otp-verifying {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.otp-spinner {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border: 2px solid #99f6e4;
+  border-top-color: #087f6e;
+  border-radius: 50%;
+  animation: otp-spin 0.7s linear infinite;
+}
+
+@keyframes otp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otp-spinner {
+    animation: none;
+  }
+}
+
 @media (max-width: 480px) {
-  .customer-modal {
-    padding: 26px 20px;
+  .customer-modal.auth-modal {
+    padding: 22px 18px;
+  }
+
+  .auth-brand {
+    width: 132px;
+    margin-bottom: 16px;
+  }
+
+  .auth-modal h2 {
+    font-size: 20px;
+  }
+
+  .auth-modal p {
+    margin-bottom: 18px;
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+  }
+
+  .auth-modal form label {
+    margin-bottom: 6px;
+  }
+
+  .mobile-input {
+    height: 44px;
+    gap: 10px;
+    padding: 0 10px;
+  }
+
+  .mobile-input span {
+    padding-right: 10px;
+  }
+
+  .primary-button {
+    height: 44px;
+    margin-top: 16px;
+  }
+
+  .auth-modal small {
+    margin-top: 12px;
+    line-height: 1.4;
   }
 
   .otp-inputs {
@@ -169,7 +244,35 @@
   }
 
   .otp-inputs input {
-    width: 40px;
-    height: 46px;
+    width: 36px;
+    height: 42px;
+  }
+
+  .development-otp {
+    padding: 8px 10px;
+  }
+
+  .text-button {
+    margin-top: 14px;
+  }
+}
+
+@media (max-height: 600px) {
+  .customer-modal.auth-modal {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .auth-brand {
+    width: 120px;
+    margin-bottom: 12px;
+  }
+
+  .auth-modal p {
+    margin-bottom: 14px;
+  }
+
+  .auth-modal small {
+    margin-top: 10px;
   }
 }

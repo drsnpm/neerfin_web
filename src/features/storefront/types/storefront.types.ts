@@ -30,7 +30,12 @@ export interface Product {
   description: string | null;
   sellingType: SellingType;
   pricePerKg: number | string | null;
+  originalPricePerKg?: number | string | null;
   pricePerFish: number | string | null;
+  originalPricePerFish?: number | string | null;
+  discountPercentage?: number | null;
+  averageRating?: number | null;
+  reviewCount?: number | null;
   minOrderWeightGrams: number | null;
   weightIncrementGrams: number | null;
   minFishWeightGrams: number | null;
@@ -57,6 +62,8 @@ export interface CartItem {
   quantity: number;
   quantityUnit: string;
   basePrice: number | string;
+  originalBasePrice?: number | string | null;
+  discountAmount?: number | string | null;
   cuttingAdditionalPrice: number | string;
   baseSubtotal: number | string;
   cuttingSubtotal: number | string;

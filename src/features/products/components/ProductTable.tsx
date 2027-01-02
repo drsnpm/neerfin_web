@@ -105,9 +105,33 @@ export default function ProductTable({
                 </td>
 
                 <td className="px-5 py-4 font-medium text-gray-800">
-                  {isWeightBased(product.sellingType)
-                    ? `₹${product.pricePerKg ?? 0}/kg`
-                    : `₹${product.pricePerFish ?? 0}/fish`}
+                  {isWeightBased(product.sellingType) ? (
+                    <div>
+                      <p>₹{product.pricePerKg ?? 0}/kg</p>
+                      {product.originalPricePerKg != null &&
+                        product.originalPricePerKg > (product.pricePerKg ?? 0) && (
+                          <p className="mt-0.5 text-xs text-gray-400">
+                            <s>₹{product.originalPricePerKg}</s>{" "}
+                            <span className="font-semibold text-red-600">
+                              {product.discountPercentage ?? 0}% off
+                            </span>
+                          </p>
+                        )}
+                    </div>
+                  ) : (
+                    <div>
+                      <p>₹{product.pricePerFish ?? 0}/fish</p>
+                      {product.originalPricePerFish != null &&
+                        product.originalPricePerFish > (product.pricePerFish ?? 0) && (
+                          <p className="mt-0.5 text-xs text-gray-400">
+                            <s>₹{product.originalPricePerFish}</s>{" "}
+                            <span className="font-semibold text-red-600">
+                              {product.discountPercentage ?? 0}% off
+                            </span>
+                          </p>
+                        )}
+                    </div>
+                  )}
                 </td>
 
                 <td className="px-5 py-4 text-gray-700">

@@ -16,6 +16,7 @@ import {
   UserCircle,
   Warehouse,
   MapPin,
+  MessageSquareText,
   LogOut,
 } from "lucide-react";
 import { getAdminProfile } from "../profile/services/admin-profile.service";
@@ -61,6 +62,11 @@ const menuItems = [
     label: "Customers",
     href: "/admin/customers",
     icon: Users,
+  },
+  {
+    label: "Reviews",
+    href: "/admin/reviews",
+    icon: MessageSquareText,
   },
 ];
 

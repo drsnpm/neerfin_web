@@ -32,6 +32,7 @@ interface StorefrontContextValue {
     cuttingOptionId: number | null
   ) => Promise<void>;
   removeItem: (cartItemId: number) => Promise<void>;
+  clearCart: () => Promise<void>;
   getItem: (
     productId: number,
     cuttingOptionId: number | null
@@ -197,6 +198,12 @@ export function StorefrontProvider({
     }
   }, [cart, rememberCartItem]);
 
+  const clearCart = useCallback(async () => {
+    const result = await storefrontApi.clearCart();
+    setCart(result);
+    setActiveCartItemByProduct({});
+  }, []);
+
   const getItem = useCallback(
     (productId: number, cuttingOptionId: number | null) => {
       return cart?.items.find(
@@ -218,6 +225,7 @@ export function StorefrontProvider({
       addItem,
       updateItem,
       removeItem,
+      clearCart,
       getItem,
     }),
     [
@@ -229,6 +237,7 @@ export function StorefrontProvider({
       addItem,
       updateItem,
       removeItem,
+      clearCart,
       getItem,
     ]
   );

@@ -23,7 +23,6 @@ function ProductListing() {
       : undefined;
   const sellingType = parseSellingType(searchParams.get("sellingType"));
   const [categories, setCategories] = useState<ProductCategory[]>([]);
-  const [categoriesLoading, setCategoriesLoading] = useState(true);
   const [categoriesError, setCategoriesError] = useState("");
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -46,11 +45,6 @@ function ProductListing() {
               ? err.message
               : "Unable to load categories."
           );
-        }
-      })
-      .finally(() => {
-        if (active) {
-          setCategoriesLoading(false);
         }
       });
 
@@ -132,9 +126,7 @@ function ProductListing() {
         </div>
       </div>
 
-      {categoriesLoading ? (
-        <p>Loading categories...</p>
-      ) : categoriesError ? (
+      {categoriesError ? (
         <p className="error-message">{categoriesError}</p>
       ) : null}
 

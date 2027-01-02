@@ -42,7 +42,10 @@ export interface Product {
   sellingType: SellingType;
 
   pricePerKg: number | null;
+  originalPricePerKg: number | null;
   pricePerFish: number | null;
+  originalPricePerFish: number | null;
+  discountPercentage?: number;
 
   minOrderWeightGrams: number | null;
   weightIncrementGrams: number | null;
@@ -71,7 +74,9 @@ export interface ProductFormData {
   sellingType: SellingType;
 
   pricePerKg: number | null;
+  originalPricePerKg: number | null;
   pricePerFish: number | null;
+  originalPricePerFish: number | null;
 
   minOrderWeightGrams: number | null;
   weightIncrementGrams: number | null;

@@ -7,9 +7,14 @@ import { useCustomer } from "../context/CustomerProvider";
 import "./auth.css";
 
 export default function LoginModal() {
-  const { modal, closeModal, openOtp } = useCustomer();
+  const {
+    modal,
+    closeModal,
+    openOtp,
+    mobileNumber,
+    setMobileNumber,
+  } = useCustomer();
 
-  const [mobile, setMobile] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -20,7 +25,7 @@ export default function LoginModal() {
   ) {
     event.preventDefault();
 
-    if (!/^[6-9]\d{9}$/.test(mobile)) {
+    if (!/^[6-9]\d{9}$/.test(mobileNumber)) {
       setError("Enter a valid 10-digit mobile number.");
       return;
     }
@@ -29,8 +34,8 @@ export default function LoginModal() {
       setLoading(true);
       setError("");
 
-      const response = await sendCustomerOtp(mobile);
-      openOtp(mobile, response.developmentOtp);
+      const response = await sendCustomerOtp(mobileNumber);
+      openOtp(mobileNumber, response.developmentOtp);
     } catch (error) {
       setError(
         error instanceof Error
@@ -65,22 +70,18 @@ export default function LoginModal() {
           priority
         />
 
-        <h2>Welcome to NEERFIN</h2>
-        <p>Sign in to continue shopping fresh seafood.</p>
-
         <form onSubmit={handleSubmit}>
-          <label>Mobile number</label>
-
           <div className="mobile-input">
             <span>+91</span>
             <input
               type="tel"
               inputMode="numeric"
               maxLength={10}
-              placeholder="Enter 10-digit mobile number"
-              value={mobile}
+              aria-label="Mobile number"
+              placeholder="Enter mobile number"
+              value={mobileNumber}
               onChange={(e) => {
-                setMobile(
+                setMobileNumber(
                   e.target.value.replace(/\D/g, "").slice(0, 10)
                 );
                 setError("");
@@ -94,7 +95,7 @@ export default function LoginModal() {
           <button
             className="primary-button"
             type="submit"
-            disabled={loading || mobile.length !== 10}
+            disabled={loading || mobileNumber.length !== 10}
           >
             {loading ? "Sending..." : "Continue"}
           </button>

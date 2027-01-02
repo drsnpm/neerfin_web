@@ -10,6 +10,10 @@ import {
   requiresCuttingOption,
 } from "@/lib/selling-type";
 import { useCustomer } from "@/features/customer/context/CustomerProvider";
+import PriceDisplay from "@/features/pricing/components/PriceDisplay";
+import RatingSummaryBadge from "@/features/reviews/components/RatingSummaryBadge";
+import WishlistButton from "@/features/wishlist/components/WishlistButton";
+import ProductShareButton from "@/features/share/components/ProductShareButton";
 import { useStorefront } from "../../context/StorefrontProvider";
 import type { Product } from "../../types/storefront.types";
 import QuantityControl from "../QuantityControl";
@@ -36,10 +40,6 @@ export default function ProductPurchasePanel({ product }: Props) {
   const [selection, setSelection] = useState<{
     productId: number;
     cuttingOptionId: number | null;
-  } | null>(null);
-  const [draftQuantity, setDraftQuantity] = useState<{
-    productId: number;
-    quantity: number;
   } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -77,11 +77,7 @@ export default function ProductPurchasePanel({ product }: Props) {
     (option) => option.id === selectedCuttingOptionId
   );
 
-  const quantity =
-    cartItem?.quantity ??
-    (draftQuantity?.productId === product.id
-      ? draftQuantity.quantity
-      : minQuantity);
+  const quantity = cartItem?.quantity ?? minQuantity;
 
   const totalPrice = cartItem
     ? Number(cartItem.subtotal)
@@ -126,36 +122,31 @@ export default function ProductPurchasePanel({ product }: Props) {
   }
 
   async function changeQuantity(nextQuantity: number) {
-    if (!hasValidWeightConfig) return;
-
-    if (cartItem) {
-      const resolvedQuantity = nextQuantity < minQuantity ? 0 : nextQuantity;
-      setBusy(true);
-      setError("");
-
-      try {
-        await updateItem(
-          cartItem,
-          resolvedQuantity,
-          cartItem.cuttingOptionId
-        );
-      } catch (requestError) {
-        setError(
-          requestError instanceof Error
-            ? requestError.message
-            : "Unable to update the cart."
-        );
-      } finally {
-        setBusy(false);
-      }
-
+    if (!hasValidWeightConfig || !cartItem) return;
+    if (!customer) {
+      openModal("login");
       return;
     }
 
-    setDraftQuantity({
-      productId: product.id,
-      quantity: Math.max(minQuantity, nextQuantity),
-    });
+    const resolvedQuantity = nextQuantity < minQuantity ? 0 : nextQuantity;
+    setBusy(true);
+    setError("");
+
+    try {
+      await updateItem(
+        cartItem,
+        resolvedQuantity,
+        cartItem.cuttingOptionId
+      );
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Unable to update the cart."
+      );
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function addToCart() {
@@ -178,7 +169,7 @@ export default function ProductPurchasePanel({ product }: Props) {
     setError("");
 
     try {
-      await addItem(product.id, quantity, selectedCuttingOptionId);
+      await addItem(product.id, minQuantity, selectedCuttingOptionId);
     } catch (requestError) {
       setError(
         requestError instanceof Error
@@ -200,11 +191,46 @@ export default function ProductPurchasePanel({ product }: Props) {
       )}
       <h1 className={styles.title}>{product.name}</h1>
 
-      <p className={styles.price}>
-        {byWeight
-          ? `${formatPrice(product.pricePerKg)} / kg`
-          : `${formatPrice(product.pricePerFish)} / fish`}
-      </p>
+      {(product.reviewCount ?? 0) > 0 && (
+        <a href="#customer-reviews" className={styles.ratingRow}>
+          <RatingSummaryBadge
+            averageRating={product.averageRating}
+            reviewCount={product.reviewCount}
+            size="md"
+          />
+          <span>Read reviews</span>
+        </a>
+      )}
+
+      <div className={styles.priceBlock}>
+        <PriceDisplay
+          sellingPrice={byWeight ? product.pricePerKg : product.pricePerFish}
+          originalPrice={
+            byWeight ? product.originalPricePerKg : product.originalPricePerFish
+          }
+          discountPercentage={product.discountPercentage}
+          unitSuffix={byWeight ? "/ kg" : "/ fish"}
+          size="lg"
+        />
+      </div>
+
+      <div className={styles.actionsRow}>
+        <WishlistButton
+          productId={product.id}
+          productName={product.name}
+          variant="pill"
+        />
+        <ProductShareButton
+          productId={product.id}
+          productName={product.name}
+          sellingPrice={byWeight ? product.pricePerKg : product.pricePerFish}
+          originalPrice={
+            byWeight ? product.originalPricePerKg : product.originalPricePerFish
+          }
+          unitSuffix={byWeight ? "/ kg" : "/ fish"}
+          variant="pill"
+        />
+      </div>
       <p className={styles.startingQuantity}>
         {getSellingTypeLabel(product.sellingType)}
       </p>
@@ -261,7 +287,7 @@ export default function ProductPurchasePanel({ product }: Props) {
         </fieldset>
       )}
 
-      {hasValidWeightConfig && (
+      {cartItem && hasValidWeightConfig && (
         <div className={styles.quantitySection}>
           <QuantityControl
             quantity={quantity}
@@ -284,9 +310,7 @@ export default function ProductPurchasePanel({ product }: Props) {
           disabled={busy || !canAdd}
           onClick={() => void addToCart()}
         >
-          {busy
-            ? "Adding..."
-            : `Add to cart · ${formatPrice(totalPrice)}`}
+          {busy ? "Adding..." : "Add to Cart"}
         </button>
       )}
 

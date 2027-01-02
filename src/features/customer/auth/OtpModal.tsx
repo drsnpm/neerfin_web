@@ -121,7 +121,8 @@ export default function OtpModal() {
         <h2>Verify your mobile number</h2>
 
         <p>
-          Enter the OTP sent to +91 {mobileNumber}
+          Enter the OTP sent to +91{" "}
+          {mobileNumber.replace(/\D/g, "").slice(-10)}
         </p>
 
         {developmentOtp && (
@@ -162,7 +163,12 @@ export default function OtpModal() {
 
         {error && <div className="form-error">{error}</div>}
 
-        {loading && <div role="status">Verifying OTP...</div>}
+        {loading && (
+          <div className="otp-verifying" role="status" aria-live="polite">
+            <span className="otp-spinner" aria-hidden="true" />
+            <span>Verifying your code...</span>
+          </div>
+        )}
 
         <button
           className="text-button"

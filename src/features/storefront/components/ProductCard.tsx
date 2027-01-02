@@ -10,6 +10,10 @@ import {
 } from "@/lib/selling-type";
 import { useStorefront } from "../context/StorefrontProvider";
 import { useCustomer } from "@/features/customer/context/CustomerProvider";
+import PriceDisplay from "@/features/pricing/components/PriceDisplay";
+import RatingSummaryBadge from "@/features/reviews/components/RatingSummaryBadge";
+import WishlistButton from "@/features/wishlist/components/WishlistButton";
+import ProductShareButton from "@/features/share/components/ProductShareButton";
 
 import type { Product } from "../types/storefront.types";
 
@@ -41,6 +45,11 @@ export default function ProductCard({ product }: Props) {
   const needsCutting = requiresCuttingOption(product.sellingType);
   const byWeight = isWeightBased(product.sellingType);
   const isProcessed = product.sellingType === "PROCESSED_WEIGHT";
+  const imageBadgeLabel = isProcessed
+    ? "After processing"
+    : byWeight
+      ? "Before processing"
+      : "Per fish";
 
   const [preferredCuttingOptionId, setPreferredCuttingOptionId] =
     useState<number | null>(options[0]?.id ?? null);
@@ -199,15 +208,45 @@ export default function ProductCard({ product }: Props) {
 
   return (
     <article className="product-card">
-      <Link href={`/products/${product.id}`}>
-        <div className="product-card-image">
-          {image?.imageUrl ? (
-            <img src={image.imageUrl} alt={product.name} />
-          ) : (
-            <div className="product-image-placeholder">Fresh seafood</div>
-          )}
-        </div>
+      <div className="product-card-media">
+        <Link href={`/products/${product.id}`}>
+          <div className="product-card-image">
+            {image?.imageUrl ? (
+              <img src={image.imageUrl} alt={product.name} />
+            ) : (
+              <div className="product-image-placeholder">Fresh seafood</div>
+            )}
+          </div>
+        </Link>
 
+        <span className="product-card-selling-type">{imageBadgeLabel}</span>
+        <RatingSummaryBadge
+          averageRating={product.averageRating}
+          reviewCount={product.reviewCount}
+          size="sm"
+          className="product-card-rating"
+        />
+
+        <div className="product-card-floating-actions">
+          <WishlistButton
+            productId={product.id}
+            productName={product.name}
+            variant="icon"
+          />
+          <ProductShareButton
+            productId={product.id}
+            productName={product.name}
+            sellingPrice={byWeight ? product.pricePerKg : product.pricePerFish}
+            originalPrice={
+              byWeight ? product.originalPricePerKg : product.originalPricePerFish
+            }
+            unitSuffix={byWeight ? "/ kg" : "/ fish"}
+            variant="icon"
+          />
+        </div>
+      </div>
+
+      <Link href={`/products/${product.id}`} className="product-card-heading-link">
         <div className="product-card-heading">
           <h3>{product.name}</h3>
         </div>
@@ -216,24 +255,31 @@ export default function ProductCard({ product }: Props) {
       <div className="product-card-details">
         {byWeight && (
           <div>
-            <strong>{formatPrice(product.pricePerKg)} / kg</strong>
-            {hasValidWeightConfig ? (
+            <PriceDisplay
+              sellingPrice={product.pricePerKg}
+              originalPrice={product.originalPricePerKg}
+              discountPercentage={product.discountPercentage}
+              unitSuffix="/ kg"
+              size="md"
+            />
+            {hasValidWeightConfig && (
               <div className="product-card-weight-info">
-                <span>{isProcessed ? "After processing" : "Before processing"}</span>
-                <span>Min. {minQuantity.toLocaleString("en-IN")} g</span>
-                <span>Step +{quantityStep.toLocaleString("en-IN")} g</span>
+                <span>Minimum order {minQuantity.toLocaleString("en-IN")} g</span>
+                <span>Increase by +{quantityStep.toLocaleString("en-IN")} g</span>
               </div>
-            ) : (
-              <p className="muted">
-                {isProcessed ? "After processing" : "Before processing"}
-              </p>
             )}
           </div>
         )}
 
         {!byWeight && (
           <div>
-            <strong>{formatPrice(product.pricePerFish)} / fish</strong>
+            <PriceDisplay
+              sellingPrice={product.pricePerFish}
+              originalPrice={product.originalPricePerFish}
+              discountPercentage={product.discountPercentage}
+              unitSuffix="/ fish"
+              size="md"
+            />
             <p className="muted">
               Approx. {product.minFishWeightGrams ?? "—"}–
               {product.maxFishWeightGrams ?? "—"} g per fish

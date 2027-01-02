@@ -122,6 +122,12 @@ export default function ProductForm({
       : ""
   );
 
+  const [originalPricePerKg, setOriginalPricePerKg] = useState(
+    product?.originalPricePerKg != null
+      ? String(product.originalPricePerKg)
+      : ""
+  );
+
   // Configurable order weight rules for weight-based products, in grams (no hardcoded defaults).
   const [minOrderWeightGrams, setMinOrderWeightGrams] =
     useState(
@@ -140,6 +146,12 @@ export default function ProductForm({
   const [pricePerFish, setPricePerFish] = useState(
     product?.pricePerFish != null
       ? String(product.pricePerFish)
+      : ""
+  );
+
+  const [originalPricePerFish, setOriginalPricePerFish] = useState(
+    product?.originalPricePerFish != null
+      ? String(product.originalPricePerFish)
       : ""
   );
 
@@ -419,6 +431,15 @@ export default function ProductForm({
         return "Enter a valid price per kg.";
       }
 
+      if (originalPricePerKg.trim()) {
+        if (!isValidMoney(originalPricePerKg, false)) {
+          return "Enter a valid original (MRP) price per kg.";
+        }
+        if (Number(originalPricePerKg) < Number(pricePerKg)) {
+          return "Original price per kg must be greater than or equal to the selling price.";
+        }
+      }
+
       if (!isValidWeight(minOrderWeightGrams)) {
         return "Enter a valid minimum order weight in grams (positive whole number).";
       }
@@ -431,6 +452,15 @@ export default function ProductForm({
     if (sellingType === "WHOLE_FISH") {
       if (!isValidMoney(pricePerFish, false)) {
         return "Enter a valid price per fish.";
+      }
+
+      if (originalPricePerFish.trim()) {
+        if (!isValidMoney(originalPricePerFish, false)) {
+          return "Enter a valid original (MRP) price per fish.";
+        }
+        if (Number(originalPricePerFish) < Number(pricePerFish)) {
+          return "Original price per fish must be greater than or equal to the selling price.";
+        }
       }
 
       if (!isValidWeight(minFishWeightGrams)) {
@@ -558,6 +588,13 @@ export default function ProductForm({
         ? Number(pricePerKg)
         : null,
 
+      originalPricePerKg:
+        isWeightBased(sellingType) &&
+        originalPricePerKg.trim() &&
+        Number(originalPricePerKg) > Number(pricePerKg)
+          ? Number(originalPricePerKg)
+          : null,
+
       minOrderWeightGrams: isWeightBased(sellingType)
         ? Number(minOrderWeightGrams)
         : null,
@@ -569,6 +606,13 @@ export default function ProductForm({
       pricePerFish:
         sellingType === "WHOLE_FISH"
           ? Number(pricePerFish)
+          : null,
+
+      originalPricePerFish:
+        sellingType === "WHOLE_FISH" &&
+        originalPricePerFish.trim() &&
+        Number(originalPricePerFish) > Number(pricePerFish)
+          ? Number(originalPricePerFish)
           : null,
 
       minFishWeightGrams:
@@ -764,9 +808,11 @@ export default function ProductForm({
 
               setSellingType(value);
               setPricePerKg("");
+              setOriginalPricePerKg("");
               setMinOrderWeightGrams("");
               setWeightIncrementGrams("");
               setPricePerFish("");
+              setOriginalPricePerFish("");
               setMinFishWeightGrams("");
               setMaxFishWeightGrams("");
             }}
@@ -788,30 +834,69 @@ export default function ProductForm({
 
         {isWeightBased(sellingType) && (
           <div className="space-y-4">
-            <div className="md:max-w-md">
-              <label
-                htmlFor="price-per-kg"
-                className="mb-1 block text-sm font-medium text-gray-700"
-              >
-                {sellingType === "PROCESSED_WEIGHT"
-                  ? "Price Per Kg — After Processing (₹) *"
-                  : "Price Per Kg — Before Processing (₹) *"}
-              </label>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="price-per-kg"
+                  className="mb-1 block text-sm font-medium text-gray-700"
+                >
+                  {sellingType === "PROCESSED_WEIGHT"
+                    ? "Selling Price Per Kg — After Processing (₹) *"
+                    : "Selling Price Per Kg — Before Processing (₹) *"}
+                </label>
 
-              <input
-                id="price-per-kg"
-                type="number"
-                required
-                min="0.01"
-                max="9999999999.99"
-                step="0.01"
-                value={pricePerKg}
-                onChange={(event) =>
-                  setPricePerKg(event.target.value)
-                }
-                placeholder="Enter price per kg"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-500"
-              />
+                <input
+                  id="price-per-kg"
+                  type="number"
+                  required
+                  min="0.01"
+                  max="9999999999.99"
+                  step="0.01"
+                  value={pricePerKg}
+                  onChange={(event) =>
+                    setPricePerKg(event.target.value)
+                  }
+                  placeholder="Enter selling price per kg"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="original-price-per-kg"
+                  className="mb-1 block text-sm font-medium text-gray-700"
+                >
+                  Original Price / MRP Per Kg (₹) — Optional
+                </label>
+
+                <input
+                  id="original-price-per-kg"
+                  type="number"
+                  min="0.01"
+                  max="9999999999.99"
+                  step="0.01"
+                  value={originalPricePerKg}
+                  onChange={(event) =>
+                    setOriginalPricePerKg(event.target.value)
+                  }
+                  placeholder="Leave blank for no discount"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-500"
+                />
+                {isValidMoney(pricePerKg, false) &&
+                  isValidMoney(originalPricePerKg, false) &&
+                  Number(originalPricePerKg) > Number(pricePerKg) && (
+                    <p className="mt-1 text-xs font-medium text-emerald-700">
+                      Shows as <s>₹{Number(originalPricePerKg).toLocaleString("en-IN")}</s>{" "}
+                      ₹{Number(pricePerKg).toLocaleString("en-IN")} (
+                      {Math.round(
+                        ((Number(originalPricePerKg) - Number(pricePerKg)) /
+                          Number(originalPricePerKg)) *
+                          100
+                      )}
+                      % OFF)
+                    </p>
+                  )}
+              </div>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
@@ -896,28 +981,67 @@ export default function ProductForm({
 
         {sellingType === "WHOLE_FISH" && (
           <div className="space-y-4">
-            <div className="md:max-w-md">
-              <label
-                htmlFor="price-per-fish"
-                className="mb-1 block text-sm font-medium text-gray-700"
-              >
-                Price Per Fish (₹) *
-              </label>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="price-per-fish"
+                  className="mb-1 block text-sm font-medium text-gray-700"
+                >
+                  Selling Price Per Fish (₹) *
+                </label>
 
-              <input
-                id="price-per-fish"
-                type="number"
-                required
-                min="0.01"
-                max="9999999999.99"
-                step="0.01"
-                value={pricePerFish}
-                onChange={(event) =>
-                  setPricePerFish(event.target.value)
-                }
-                placeholder="Enter price per fish"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-500"
-              />
+                <input
+                  id="price-per-fish"
+                  type="number"
+                  required
+                  min="0.01"
+                  max="9999999999.99"
+                  step="0.01"
+                  value={pricePerFish}
+                  onChange={(event) =>
+                    setPricePerFish(event.target.value)
+                  }
+                  placeholder="Enter selling price per fish"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="original-price-per-fish"
+                  className="mb-1 block text-sm font-medium text-gray-700"
+                >
+                  Original Price / MRP Per Fish (₹) — Optional
+                </label>
+
+                <input
+                  id="original-price-per-fish"
+                  type="number"
+                  min="0.01"
+                  max="9999999999.99"
+                  step="0.01"
+                  value={originalPricePerFish}
+                  onChange={(event) =>
+                    setOriginalPricePerFish(event.target.value)
+                  }
+                  placeholder="Leave blank for no discount"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-500"
+                />
+                {isValidMoney(pricePerFish, false) &&
+                  isValidMoney(originalPricePerFish, false) &&
+                  Number(originalPricePerFish) > Number(pricePerFish) && (
+                    <p className="mt-1 text-xs font-medium text-emerald-700">
+                      Shows as <s>₹{Number(originalPricePerFish).toLocaleString("en-IN")}</s>{" "}
+                      ₹{Number(pricePerFish).toLocaleString("en-IN")} (
+                      {Math.round(
+                        ((Number(originalPricePerFish) - Number(pricePerFish)) /
+                          Number(originalPricePerFish)) *
+                          100
+                      )}
+                      % OFF)
+                    </p>
+                  )}
+              </div>
             </div>
 
             <div>

@@ -111,6 +111,14 @@ export const storefrontApi = {
     return this.getCart();
   },
 
+  async clearCart(): Promise<Cart> {
+    await request("/api/customer/cart/items", {
+      method: "DELETE",
+    });
+
+    return this.getCart();
+  },
+
   async getAddresses(): Promise<CustomerAddress[]> {
     const data = await request<unknown>("/api/customer/addresses");
 

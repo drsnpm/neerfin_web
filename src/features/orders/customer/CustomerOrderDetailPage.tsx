@@ -216,6 +216,14 @@ export default function CustomerOrderDetailPage() {
                       Base {money(item.baseUnitPrice)} · Cutting{" "}
                       {money(item.cuttingPrice)}
                     </p>
+                    {order.status === "DELIVERED" && (
+                      <Link
+                        href={`/products/${item.productId}#customer-reviews`}
+                        className="mt-2 inline-flex text-xs font-semibold text-emerald-700 hover:underline"
+                      >
+                        Write a review →
+                      </Link>
+                    )}
                   </div>
                 </div>
               ))}

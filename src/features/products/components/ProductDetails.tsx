@@ -81,13 +81,28 @@ export default function ProductDetails({ product }: Props) {
           />
 
           <Info
-            label="Price"
+            label="Selling Price"
             value={
               isWeightBased(product.sellingType)
                 ? `₹${product.pricePerKg ?? 0} per kg`
                 : `₹${product.pricePerFish ?? 0} per fish`
             }
           />
+
+          {(isWeightBased(product.sellingType)
+            ? product.originalPricePerKg != null &&
+              product.originalPricePerKg > (product.pricePerKg ?? 0)
+            : product.originalPricePerFish != null &&
+              product.originalPricePerFish > (product.pricePerFish ?? 0)) && (
+            <Info
+              label="Original Price (MRP)"
+              value={
+                isWeightBased(product.sellingType)
+                  ? `₹${product.originalPricePerKg} per kg (${product.discountPercentage ?? 0}% OFF)`
+                  : `₹${product.originalPricePerFish} per fish (${product.discountPercentage ?? 0}% OFF)`
+              }
+            />
+          )}
 
           {isWeightBased(product.sellingType) && (
             <>

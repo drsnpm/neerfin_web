@@ -36,6 +36,7 @@ interface CustomerContextType {
   loading: boolean;
   modal: ModalType;
   mobileNumber: string;
+  setMobileNumber: (mobile: string) => void;
   developmentOtp: string | null;
   addressToEdit: CustomerAddress | null;
 
@@ -123,6 +124,10 @@ export function CustomerProvider({
   const openModal = (value: ModalType) => {
     setDevelopmentOtp(null);
 
+    if (value === "login") {
+      setMobileNumber("");
+    }
+
     if (value === "address") {
       setAddressToEdit(null);
     }
@@ -175,6 +180,7 @@ export function CustomerProvider({
         loading,
         modal,
         mobileNumber,
+        setMobileNumber,
         developmentOtp,
         addressToEdit,
         openModal,

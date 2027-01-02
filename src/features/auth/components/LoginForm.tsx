@@ -161,7 +161,7 @@ export default function LoginForm({ role }: LoginFormProps) {
         <p className="mt-2 text-sm text-gray-500">
           {isAdmin
             ? "Administrator Portal"
-            : "Fresh seafood, delivered fresh."}
+            : "Fresh fish, delivered fresh."}
         </p>
       </div>
 
@@ -205,7 +205,7 @@ export default function LoginForm({ role }: LoginFormProps) {
                   );
                   setError("");
                 }}
-                placeholder="10-digit mobile number"
+                placeholder="Enter mobile number"
                 className="min-w-0 flex-1 px-4 py-3 text-sm outline-none"
               />
             </div>

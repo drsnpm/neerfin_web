@@ -1,0 +1,149 @@
+.share-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #dce5e3;
+  background: rgba(255, 255, 255, 0.94);
+  color: #475569;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.share-btn:hover {
+  border-color: #087e78;
+  background: #f0faf7;
+  color: #087e78;
+}
+
+.share-btn:focus-visible {
+  outline: 2px solid #087e78;
+  outline-offset: 2px;
+}
+
+.share-btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+}
+
+.share-btn-pill {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.share-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  width: 230px;
+  padding: 12px;
+  border: 1px solid #dce5e3;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+}
+
+.share-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #172a29;
+  font-size: 13px;
+}
+
+.share-popover-close {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: #f1f5f4;
+  color: #475569;
+  cursor: pointer;
+}
+
+.share-popover-close:hover {
+  background: #e2e8f0;
+}
+
+.share-popover-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.share-channel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+
+.share-channel:hover {
+  opacity: 0.9;
+}
+
+.share-whatsapp {
+  background: #e7f8ef;
+  color: #15803d;
+}
+
+.share-facebook {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.share-x {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.share-copy-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.share-copy-btn:hover {
+  border-color: #087e78;
+  color: #087e78;
+}
+
+.share-copy-btn.is-copied {
+  border-color: #087e78;
+  background: #f0faf7;
+  color: #087e78;
+}
